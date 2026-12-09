@@ -6,5 +6,52 @@
     "passwordHash": "fb9c6ca05564890f581ab99cd26ebb8d:b3a726e097eeef83f64c0e22942180387d96f9102c038839a4f71a1db49166b3552761bae7f247377c42530e306ccc72f722ea4f43cc5ff3a86aedcb2b9ca61a",
     "role": "admin",
     "active": true
+  },
+  {
+    "id": "66c77f0c-cdbf-4ad4-b3cb-4e2c247c9517",
+    "name": "leonel v cl",
+    "email": "leozavarg@gmail.com",
+    "passwordHash": "db8b93bd1ac6ad87941747076069bef0:c2fe20574adf3445a2218b899b3ff01010d9e3b237447260e8254f96f19c9447700600dfaeede8a357786c4771254da1fd234f58fd1b3c9a54912a508f775e77",
+    "secretQuestion": "¿En qué ciudad naciste?",
+    "secretAnswerHash": "1450105dc6c427bd2c8261a0cef67f39:e4b6228be8afabfbb8d5a145ffd1813e12931a00f8747b70bd7956389c7901abf0731aff5fa148a9959844f3fad009a55710b5fb0f0f4d1bb923134f88ad3e9c",
+    "role": "admin",
+    "active": true,
+    "createdAt": "2026-12-06T23:25:29.484Z",
+    "updatedAt": "2026-12-06T23:47:46.065Z"
+  },
+  {
+    "id": "19df278d-196b-42f9-a487-2f2ca153e5c6",
+    "name": "zajid as de",
+    "email": "zajid@gmail.com",
+    "passwordHash": "a8f4f43a1fa1bbd8b56b1180084d932b:1dd852d620670d855cc12e653c8aabf3fbd2c47dd3d2969b591a7d9e203af13e8b962a9ff1b76d19654c08b1bdfc277528ad252cd1810a5bd1c3fe0f81c3de21",
+    "secretQuestion": "¿Cuál es tu comida favorita?",
+    "secretAnswerHash": "6eec60a1ebc9a516a076109655dcc18d:edf7202ab70c2fc94cbcc3577df1a950a3ee3eedf1421b59372d6e47a3fefc01e992efc1d92ad3bbc892d008e96421c6053ea7db4806d7eef07a74de4a4f822e",
+    "role": "user",
+    "active": true,
+    "createdAt": "2026-12-06T23:51:23.954Z"
+  },
+  {
+    "id": "06b87bb0-a75e-478f-85b5-fd329f97b98d",
+    "name": "kike perez za",
+    "email": "kike@hotmail.com",
+    "passwordHash": "8a9be327c9c10f4fc6c83d927818b11c:4b4b548a494dfb3f748dfa9b0932d56defac574bbce4e58ac212c2b3b0016a64a0620cd60914a75dfbae95d305d4c0045cd70f20343ab1177b7c61c03379e644",
+    "secretQuestion": "¿Cómo se llamó tu primera mascota?",
+    "secretAnswerHash": "8b72e265ddc4a0460ab228662d946e4e:14731a572680aaf635303ae48da611991c4bda9fdd596d6e0d192115c5f400325d1bb0c66f41008358c59219971bc620636f4367e81b75399e255399810f1fb3",
+    "role": "user",
+    "active": true,
+    "createdAt": "2026-12-06T23:52:27.032Z",
+    "updatedAt": "2026-12-08T03:51:00.011Z"
+  },
+  {
+  "id": "2",
+    "name": "kike perez za",
+    "email": "kike@hotmail.com",
+    "passwordHash": "8a9be327c9c10f4fc6c83d927818b11c:4b4b548a494dfb3f748dfa9b0932d56defac574bbce4e58ac212c2b3b0016a64a0620cd60914a75dfbae95d305d4c0045cd70f20343ab1177b7c61c03379e644",
+    "secretQuestion": "¿Cómo se llamó tu primera mascota?",
+    "secretAnswerHash": "8b72e265ddc4a0460ab228662d946e4e:14731a572680aaf635303ae48da611991c4bda9fdd596d6e0d192115c5f400325d1bb0c66f41008358c59219971bc620636f4367e81b75399e255399810f1fb3",
+    "role": "user",
+    "active": true,
+    "createdAt": "2026-12-06T23:52:27.032Z",
+    "updatedAt": "2026-12-08T03:51:00.011Z"
   }
-]   
+]
