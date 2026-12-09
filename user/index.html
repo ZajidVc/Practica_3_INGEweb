@@ -3,134 +3,534 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Practica 3.</title>
+    <title>Práctica 3 · Ingeniería Web</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { background-color: #12091c; }
+      .formularioOculto { display: none !important; }
+    </style>
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <main class="auth-wrapper">
+    <!-- ================= VISTA DE ACCESO CON PESTAÑAS ================= -->
+    <main class="auth-wrapper" id="auth-view">
       <section class="auth-card" aria-labelledby="login-title">
+        <div class="brand-row">
+          <span class="brand-badge">IW · P3</span>
+          <span class="brand-subtitle">Gestión de Usuarios</span>
+        </div>
+
+        <nav class="tabs-nav" role="tablist" aria-label="Opciones de acceso">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-auth-tab="login"
+          >
+            Iniciar sesión
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-auth-tab="register"
+          >
+            Registrarse
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-auth-tab="recovery"
+          >
+            Recuperar
+          </button>
+        </nav>
+
         <header class="auth-header">
           <h1 id="login-title">Iniciar sesión</h1>
-          <p>Accede a tu cuenta</p>
+          <p id="login-subtitle">Ingresa tus credenciales para acceder al panel.</p>
         </header>
-        
-        <form id="login-form" class="auth-form" novalidate>
-          <div class="field">
-            <label for="email">Correo electrónico</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="nombre@ejemplo.com"
-              required
-            />
-            <span class="field-error" data-error-for="email"></span>
+
+        <!-- LOGIN -->
+        <div class="tab-panel" id="auth-panel-login" role="tabpanel">
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="nombre@ejemplo.com"
+                required
+              />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="password">Contraseña</label>
+              <div class="password-group">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Mínimo 8 caracteres"
+                  required
+                />
+                <button
+                  type="button"
+                  class="btn-toggle-pass"
+                  data-toggle-password="password"
+                  aria-label="Mostrar u ocultar contraseña"
+                >
+                  Mostrar
+                </button>
+              </div>
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+
+            <div class="form-links-row">
+              <a href="#recuperar" id="link-forgot-password" class="link-action">
+                ¿Olvidé mi contraseña?
+              </a>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn">
+              Iniciar sesión
+            </button>
+
+            <p class="switch-modo">
+              ¿Aún no tienes cuenta?
+              <a href="#registro" id="registrarNuevoUsuario" class="link-action">Regístrate aquí</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- REGISTRO-->
+        <div class="tab-panel formularioOculto" id="auth-panel-register" role="tabpanel">
+          <form id="registroFormulario" class="auth-form" novalidate>
+            <div class="field">
+              <label for="registrarNombre">Nombre(s)</label>
+              <input id="registrarNombre" name="regNombre" type="text" placeholder="Ej. Ana Laura" required />
+              <span class="field-error" data-error-for="regNombre"></span>
+            </div>
+
+            <div class="fields-grid">
+              <div class="field">
+                <label for="registrarApeidoPaterno">Apellido paterno</label>
+                <input id="registrarApeidoPaterno" name="regPaterno" type="text" placeholder="Paterno" required />
+                <span class="field-error" data-error-for="regPaterno"></span>
+              </div>
+
+              <div class="field">
+                <label for="registrarApeidoMaterno">Apellido materno</label>
+                <input id="registrarApeidoMaterno" name="regMaterno" type="text" placeholder="Materno" required />
+                <span class="field-error" data-error-for="regMaterno"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="registrarCorreo">Correo electrónico</label>
+              <input id="registrarCorreo" name="regEmail" type="email" placeholder="nombre@ejemplo.com" required />
+              <span class="field-error" data-error-for="regEmail"></span>
+            </div>
+
+            <div class="fields-grid">
+              <div class="field">
+                <label for="registrarContrasena">Contraseña</label>
+                <div class="password-group">
+                  <input
+                    id="registrarContrasena"
+                    name="regPassword"
+                    type="password"
+                    placeholder="Mín. 8 caracteres"
+                    minlength="8"
+                    required
+                  />
+                  <button type="button" class="btn-toggle-pass" data-toggle-password="registrarContrasena">
+                    Ver
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="regPassword"></span>
+              </div>
+
+              <div class="field">
+                <label for="confirmarContrasena">Confirmar</label>
+                <div class="password-group">
+                  <input
+                    id="confirmarContrasena"
+                    name="regConfirmPassword"
+                    type="password"
+                    placeholder="Repite contraseña"
+                    minlength="8"
+                    required
+                  />
+                  <button type="button" class="btn-toggle-pass" data-toggle-password="confirmarContrasena">
+                    Ver
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="regConfirmPassword"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="registrarPregunta">Pregunta secreta</label>
+              <select id="registrarPregunta" name="regSecretQuestion" required>
+                <option value="">Selecciona una pregunta de seguridad...</option>
+                <option value="¿Cómo se llamó tu primera mascota?">¿Cómo se llamó tu primera mascota?</option>
+                <option value="¿En qué ciudad naciste?">¿En qué ciudad naciste?</option>
+                <option value="¿Cuál es el nombre de tu escuela primaria?">¿Cuál es el nombre de tu escuela primaria?</option>
+                <option value="¿Cuál es tu comida favorita?">¿Cuál es tu comida favorita?</option>
+              </select>
+              <span class="field-error" data-error-for="regSecretQuestion"></span>
+            </div>
+
+            <div class="field">
+              <label for="registrarRespuesta">Respuesta secreta</label>
+              <input
+                id="registrarRespuesta"
+                name="regSecretAnswer"
+                type="text"
+                placeholder="Se guardará protegida con hash"
+                autocomplete="off"
+                required
+              />
+              <span class="field-error" data-error-for="regSecretAnswer"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="registrarUsuarioBtn">
+              Crear cuenta
+            </button>
+
+            <p class="switch-modo">
+              ¿Ya tienes cuenta?
+              <a href="#login" id="linkRegresar" class="link-action">Inicia sesión</a>
+            </p>
+          </form>
+        </div>
+
+        <!--  RECUPERACIÓN EN 2 PASOS -->
+        <div class="tab-panel formularioOculto" id="auth-panel-recovery" role="tabpanel">
+          <div class="steps-indicator">
+            <span class="step-pill is-active" id="step-badge-1">1. Verificar correo</span>
+            <span class="step-pill" id="step-badge-2">2. Nueva contraseña</span>
           </div>
-          <div class="field">
-            <label for="password">Contraseña</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              placeholder="Mínimo 8 caracteres"
-              required
-            />
-            <span class="field-error" data-error-for="password"></span>
-          </div>
-          <button type="submit" class="btn-submit" id="submit-btn">
-            Iniciar Sesión
-          </button>
-          <p class="switch-modo">
-            ¿No tiene Cuenta? 
-            <a href="#Registro" id="registrarNuevoUsuario">Registrese Aquí</a>
-          </p>
-        </form>
-      <form id="registroFormulario" class="auth-form formularioOculto" novalidate>
-        <div class="field">
-          <label for="registrarNombre">Ingrese Su nombre</label>
-          <input
-            id="registrarNombre"
-            name="name"
-            type="text"
-            placeholder="Nombre Completo"
-            required/>
-          <span class="field-error" data-error-for="name"></span>
+
+          <form id="recovery-email-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="recovery-email">Correo electrónico registrado</label>
+              <input
+                id="recovery-email"
+                name="recoveryEmail"
+                type="email"
+                placeholder="nombre@ejemplo.com"
+                required
+              />
+              <span class="field-error" data-error-for="recoveryEmail"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="recovery-check-btn">
+              Consultar pregunta secreta
+            </button>
+
+            <p class="switch-modo">
+              <a href="#login" class="link-action" data-back-login>Volver al inicio de sesión</a>
+            </p>
+          </form>
+
+          <form id="recovery-reset-form" class="auth-form formularioOculto" novalidate>
+            <div class="secret-question-box">
+              <span class="secret-question-label">Tu pregunta secreta</span>
+              <p id="recovery-question-text"></p>
+            </div>
+
+            <div class="field">
+              <label for="recovery-answer">Respuesta secreta</label>
+              <input
+                id="recovery-answer"
+                name="recoveryAnswer"
+                type="text"
+                placeholder="Escribe tu respuesta"
+                autocomplete="off"
+                required
+              />
+              <span class="field-error" data-error-for="recoveryAnswer"></span>
+            </div>
+
+            <div class="field">
+              <label for="recovery-new-password">Nueva contraseña</label>
+              <div class="password-group">
+                <input
+                  id="recovery-new-password"
+                  name="recoveryNewPassword"
+                  type="password"
+                  placeholder="Mínimo 8 caracteres"
+                  minlength="8"
+                  required
+                />
+                <button type="button" class="btn-toggle-pass" data-toggle-password="recovery-new-password">
+                  Mostrar
+                </button>
+              </div>
+              <span class="field-error" data-error-for="recoveryNewPassword"></span>
+            </div>
+
+            <div class="field">
+              <label for="recovery-confirm-password">Confirmar nueva contraseña</label>
+              <div class="password-group">
+                <input
+                  id="recovery-confirm-password"
+                  name="recoveryConfirmPassword"
+                  type="password"
+                  placeholder="Repite la nueva contraseña"
+                  minlength="8"
+                  required
+                />
+                <button type="button" class="btn-toggle-pass" data-toggle-password="recovery-confirm-password">
+                  Mostrar
+                </button>
+              </div>
+              <span class="field-error" data-error-for="recoveryConfirmPassword"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="recovery-reset-btn">
+              Restablecer contraseña
+            </button>
+
+            <div class="form-links-split">
+              <button type="button" class="link-btn" id="recovery-change-email-btn">
+                Usar otro correo
+              </button>
+              <a href="#login" class="link-action" data-back-login>Cancelar</a>
+            </div>
+          </form>
         </div>
-        <div class="field">
-          <label for="registrarApeidoPaterno">Ingrese Su Apeido Paterno</label>
-          <input
-            id="registrarApeidoPaterno"
-            name="name"
-            type="text"
-            placeholder="Apeido Paterno"
-            required/>
-          <span class="field-error" data-error-for="registrarApeidoPaterno"></span>
-        </div>
-        <div class="field">
-          <label for="registrarApeidoMaterno">Ingrese Su Apeido Materno</label>
-          <input
-            id="registrarApeidoMaterno"
-            name="name"
-            type="text"
-            placeholder="Apeido Materno"
-            required/>
-          <span class="field-error" data-error-for="registrarApeidoMaterno"></span>
-        </div>
-        
-        <div class="field"> 
-          <label for="registrarCorreo">Ingrese su Correo Electronico</label>
-          <input
-            id="registrarCorreo"
-            name="email"
-            type="email"
-            placeholder="nombre@ejemplo.com"
-            required/>
-          <span class="field-error" data-error-for="registrarCorreo"></span>
-        </div>
-        <div class="field">
-          <label for="registrarContraseña">Contraseña</label>
-          <input
-            id="registrarContraseña"
-            name="password"
-            type="password"
-            placeholder="Minimo 8 Caracteres"
-            maxlength="8"
-            minlength="8"
-            required/>
-        </div>
-        <div class="field">
-          <label for="confirmarContraseña"> Confirmar Contraseña</label>
-          <input
-            id="confirmarContraseña"
-            name="password"
-            type="password"
-            maxlength="8"
-            minlength="8"
-            placeholder="Confirmar Contraseña"
-            required/>
-        </div>
-        
-        <button type="submit" class="btn-submit" id="registrarUsuarioBtn">
-          Crear Cuenta
-        </button>
-        <p class="switch-modo">
-          ¿Ya tiene cuenta?
-            <a href="#Regresar" id="linkRegresar">Iniciar Sesion</a>
-        </p>
-      </form> 
       </section>
     </main>
 
+    <!-- ================= VISTA AUTENTICADA CON PESTAÑAS ================= -->
+    <div class="dashboard formularioOculto" id="dashboard-view">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-brand">
+            <span class="brand-badge">IW · P3</span>
+            <div>
+              <strong id="topbar-user-name">Usuario</strong>
+              <span class="topbar-role" id="topbar-user-role">user</span>
+            </div>
+          </div>
+
+          <nav class="dash-tabs" role="tablist" aria-label="Secciones del panel">
+            <button
+              type="button"
+              class="dash-tab-btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-dash-tab="home"
+            >
+              Mi cuenta
+            </button>
+            <button
+              type="button"
+              class="dash-tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-dash-tab="users"
+            >
+              Usuarios
+            </button>
+            <button
+              type="button"
+              class="dash-tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-dash-tab="edit"
+            >
+              Editar perfil
+            </button>
+          </nav>
+
+          <button type="button" class="btn-logout" id="logout-btn">
+            Cerrar sesión
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!--  MI CUENTA-->
+        <section class="panel" id="dash-panel-home" role="tabpanel">
+          <div class="profile-hero">
+            <div class="profile-avatar" id="home-avatar">US</div>
+            <div>
+              <p class="session-kicker">Sesión activa</p>
+              <h1 id="session-user-name">Usuario</h1>
+              <p class="panel-count" id="session-user-email">correo@ejemplo.com</p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <article class="info-card">
+              <span class="info-label">ID de usuario</span>
+              <strong class="info-value mono" id="session-user-id">—</strong>
+            </article>
+            <article class="info-card">
+              <span class="info-label">Rol asignado</span>
+              <strong class="info-value" id="session-user-role">—</strong>
+            </article>
+            <article class="info-card">
+              <span class="info-label">Estado de la cuenta</span>
+              <strong class="info-value"><span class="badge badge-active">Activa</span></strong>
+            </article>
+            <article class="info-card">
+              <span class="info-label">Pregunta secreta configurada</span>
+              <strong class="info-value" id="session-user-question">—</strong>
+            </article>
+          </div>
+
+          <div class="home-actions">
+            <button type="button" class="btn-submit btn-inline" id="home-go-users-btn">
+              Ver lista de usuarios
+            </button>
+            <button type="button" class="btn-secondary" id="home-edit-self-btn">
+              Editar mis datos
+            </button>
+          </div>
+        </section>
+
+        <!-- USUARIOS CRUD -->
+        <section class="panel formularioOculto" id="dash-panel-users" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Usuarios registrados</h2>
+              <p class="panel-subtitle">Consulta, filtra, edita o elimina registros sin exponer hashes.</p>
+            </div>
+            <span class="count-pill" id="users-count">0 usuarios</span>
+          </div>
+
+          <div class="search-bar">
+            <input
+              id="users-search-input"
+              type="search"
+              placeholder="Buscar por ID, nombre o correo..."
+            />
+            <button type="button" class="btn-secondary" id="users-refresh-btn">
+              Recargar
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!--  EDITAR USUARIO  -->
+        <section class="panel formularioOculto" id="dash-panel-edit" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Editar información</h2>
+              <p class="panel-subtitle" id="edit-target-badge">
+                Modifica tus datos. Si dejas contraseña o respuesta vacías, se conservan los hashes actuales.
+              </p>
+            </div>
+            <button type="button" class="btn-secondary" id="cancel-edit-btn">
+              Volver a usuarios
+            </button>
+          </div>
+
+          <form id="edit-user-form" class="auth-form edit-form-layout" novalidate>
+            <input type="hidden" id="edit-user-id" />
+
+            <div class="fields-grid">
+              <div class="field">
+                <label for="edit-name">Nombre completo</label>
+                <input id="edit-name" name="editName" type="text" required />
+                <span class="field-error" data-error-for="editName"></span>
+              </div>
+
+              <div class="field">
+                <label for="edit-email">Correo electrónico</label>
+                <input id="edit-email" name="editEmail" type="email" required />
+                <span class="field-error" data-error-for="editEmail"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="edit-password">Nueva contraseña (opcional)</label>
+              <div class="password-group">
+                <input
+                  id="edit-password"
+                  name="editPassword"
+                  type="password"
+                  placeholder="Déjalo vacío para conservar tu contraseña actual"
+                />
+                <button type="button" class="btn-toggle-pass" data-toggle-password="edit-password">
+                  Mostrar
+                </button>
+              </div>
+              <span class="field-error" data-error-for="editPassword"></span>
+            </div>
+
+            <div class="fields-grid">
+              <div class="field">
+                <label for="edit-secret-question">Pregunta secreta (opcional)</label>
+                <input
+                  id="edit-secret-question"
+                  name="editSecretQuestion"
+                  type="text"
+                  placeholder="Ej. ¿Cómo se llamó tu primera mascota?"
+                />
+              </div>
+
+              <div class="field">
+                <label for="edit-secret-answer">Nueva respuesta secreta (opcional)</label>
+                <input
+                  id="edit-secret-answer"
+                  name="editSecretAnswer"
+                  type="text"
+                  placeholder="Déjalo vacío para conservar la actual"
+                />
+              </div>
+            </div>
+
+            <div class="edit-actions">
+              <button type="submit" class="btn-submit btn-inline" id="save-edit-btn">
+                Guardar cambios
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODAL DE AVISO / DETALLE / CONFIRMACIÓN -->
     <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
       <div class="modal-card" id="modal-card">
         <h2 id="modal-title">Aviso</h2>
         <p id="modal-message"></p>
-        
-        <button type="button" class="btn-modal" id="modal-close-btn">Aceptar</button>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="modal-cancel-btn" hidden>Cancelar</button>
+          <button type="button" class="btn-modal" id="modal-close-btn">Aceptar</button>
+        </div>
       </div>
     </div>
-    
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
